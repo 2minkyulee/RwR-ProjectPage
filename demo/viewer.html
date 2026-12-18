@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' 'unsafe-inline' file:; img-src data:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Features &amp; Kernels (Uncurated Samples)</title>
+  <link rel="stylesheet" href="assets/style.css?v=20261218e">
+  <script defer src="assets/catalog.js"></script>
+  <script defer src="assets/app.js?v=20261218c"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="heading">
+      <div><h1>Features &amp; Kernels (Uncurated Samples)</h1></div>
+    </div>
+    <div class="selectors">
+      <fieldset><legend>Dataset:</legend><div class="segments" id="datasets"><button type="button" data-dataset="cod10k" aria-pressed="true">COD10K</button><button type="button" data-dataset="voc" aria-pressed="false">PASCAL VOC</button></div></fieldset>
+      <fieldset><legend>VFM:</legend><div class="segments vfm" id="vfms"><button type="button" data-vfm="dinov2r" aria-pressed="true">DINOv2-reg-B</button><button type="button" data-vfm="dinov3" aria-pressed="false">DINOv3-B</button></div></fieldset>
+    </div>
+  </header>
+  <main>
+    <section class="workspace" aria-label="Feature and kernel comparison">
+      <div class="toolbar">
+        <div class="navigation">
+          <button type="button" id="previous" aria-label="Previous example">Previous</button>
+          <label for="sample">Example <input id="sample" type="number" min="1" value="1" inputmode="numeric" aria-label="Example number"><span id="sample-count" class="muted"></span></label>
+          <button type="button" id="next" aria-label="Next example">Next</button>
+        </div>
+        <div class="actions">
+          <label class="zoom-control" for="zoom">Zoom <input id="zoom" type="range" min="100" max="300" step="25" value="100"><output id="zoom-value" for="zoom">100%</output></label>
+          <button type="button" id="clear">Clear pins</button>
+          <button type="button" id="reset" title="Restore the same four default query positions">Reset</button>
+          <button type="button" id="save" class="primary">Save figure</button>
+        </div>
+      </div>
+      <div class="context-line"><strong id="context">COD10K · DINOv2-reg-B</strong><span id="query-status" hidden>Loading example…</span><span class="hint"><strong>Hover to inspect. Click to pin.</strong> Ctrl + click removes pins within 10 image pixels.</span></div>
+      <p id="error" role="alert" hidden></p>
+      <div id="viewport" class="viewport" tabindex="0" aria-label="Comparison panels; scroll horizontally when zoomed">
+        <div id="figure" class="figure" aria-busy="true">
+          <div class="column-headings"><span>Input feature / RGB</span><span class="ours">RwR <small>(Ours)</small></span><span>PixelUp</span><span>NAF</span><span>AnyUp</span></div>
+          <div class="row-label"><strong>Feature PCA</strong></div>
+          <div id="pca-row" class="image-row"></div>
+          <div class="row-label kernel-label"><strong>Aggregation kernels</strong></div>
+          <div id="kernel-row" class="image-row"></div>
+        </div>
+      </div>
+      <div class="figure-footer"><span><i class="query-swatch" aria-hidden="true"></i>Query position</span><span>Relative kernel intensity</span></div>
+      <details class="display-settings">
+        <summary>Display settings</summary>
+        <div class="settings-grid">
+          <div class="setting-controls">
+            <label for="rgb-opacity">RGB background <input id="rgb-opacity" type="range" min="0" max="100" value="55"><output id="rgb-value" for="rgb-opacity">55%</output></label>
+            <label for="kernel-opacity">Kernel strength <input id="kernel-opacity" type="range" min="0" max="100" value="100"><output id="kernel-value" for="kernel-opacity">100%</output></label>
+            <label for="marker-size">Query marker size <input id="marker-size" type="range" min="2" max="20" value="9"><output id="marker-size-value" for="marker-size">9 px</output></label>
+            <label for="marker-opacity">Query marker opacity <input id="marker-opacity" type="range" min="0" max="100" value="50"><output id="marker-opacity-value" for="marker-opacity">50%</output></label>
+            <label class="check"><input id="smooth" type="checkbox" checked>Smooth kernel display</label>
+            <label class="check"><input id="dark-background" type="checkbox" checked>Dark kernel background</label>
+            <label class="check"><input id="support" type="checkbox" checked>Show kernel support boxes</label>
+          </div>
+        </div>
+      </details>
+    </section>
+  </main>
+  <noscript><p class="no-script">Enable JavaScript to use this viewer.</p></noscript>
+</body>
+</html>

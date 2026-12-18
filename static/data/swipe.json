@@ -1,0 +1,29 @@
+{
+ "version": 1797574341,
+ "layers": [
+  "rgb",
+  "lr",
+  "rwr"
+ ],
+ "cols": 6,
+ "rows": 4,
+ "tile": [
+  294,
+  168
+ ],
+ "gap": 4,
+ "width": 1784,
+ "height": 684,
+ "fps": 24,
+ "vfms": {
+  "dinov3": "DINOv3-B",
+  "dinov2r": "DINOv2-reg-B",
+  "franca": "Franca-B",
+  "radio": "RADIOv2.5-B",
+  "siglip2": "SigLIP2-B/16",
+  "clearclip": "ClearCLIP-B/16",
+  "deit3": "DeiT-III-B/16",
+  "swin": "Swin-B",
+  "convnext": "ConvNeXt-B"
+ }
+}

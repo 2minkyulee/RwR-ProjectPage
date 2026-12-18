@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RwR: Reconstructing High-Resolution Features without Reconstruction Loss</title>
+  <meta name="description" content="RwR supervises the aggregation kernel of a universal feature upsampler directly with oracle kernels built from HR–LR feature relations, without any reconstruction loss.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="static/css/style.css?v=20261218k">
+  <script defer src="static/js/kernels.js?v=20261218b"></script>
+  <script defer src="static/js/results.js?v=20261218j"></script>
+  <script defer src="static/js/swipe.js?v=20261218c"></script>
+  <script defer src="static/js/method-player.js?v=20261218a"></script>
+</head>
+<body>
+  <header class="hero wrap">
+    <h1><span class="acr">RwR</span>: Reconstructing High-Resolution Features <br>without Reconstruction Loss</h1>
+    <p class="authors">
+      <a href="https://2minkyulee.github.io/" target="_blank" rel="noopener">MinKyu Lee</a><sup>1</sup>,
+      <span>Eunseo Koh</span><sup>1</sup>,
+      <span>Kangmin Seo</span><sup>1</sup>,
+      <span>Hyun-Cheol Kim</span><sup>2</sup>,
+      <span>Hyon-Gon Choo</span><sup>2</sup>,
+      <span>Jae-Pil Heo</span><sup>1</sup>
+    </p>
+    <p class="affils"><sup>1</sup>Sungkyunkwan University &nbsp;&nbsp; <sup>2</sup>Electronics and Telecommunications Research Institute (ETRI)</p>
+    <div class="links">
+      <a class="btn disabled" aria-disabled="true" title="Coming soon">Paper</a>
+      <a class="btn" href="https://github.com/2minkyulee/RwR" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="tldr">
+      <p><span class="tldr-tag">TL;DR</span> <strong class="hl">Cross-scale relation alignment matters, not reconstruction error.</strong></p>
+      <ul>
+        <li>We show that a universal upsampler can be trained without any reconstruction loss.</li>
+        <li>We show that performance better aligns with cross-scale relation alignment rather than reconstruction error.</li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap wide teaser" id="videos">
+      <h2>Visual Examples (Single checkpoint for all samples and VFMs | Uncurated Samples)</h2>
+      <figure class="swipe" id="swipe">
+        <div class="swipe-grid" role="img" aria-label="RGB, raw feature and RwR feature PCA for video crops, split by a movable divider"></div>
+        <video muted loop playsinline preload="none" aria-hidden="true"></video><video muted loop playsinline preload="none" aria-hidden="true"></video>
+        <div class="swipe-bar">
+          <div class="swipe-track">
+            <input type="range" min="0" max="100" step="0.1" value="0" aria-label="Swipe: raw feature, RwR feature, RGB">
+            <span class="stop" style="left:0%">Raw Feature</span><span class="stop ours" style="left:50%">RwR (Ours)</span><span class="stop" style="left:100%">RGB</span>
+          </div>
+        </div>
+        <div class="swipe-ctrl"><button type="button" class="swipe-auto" aria-pressed="true">Auto Transition</button><span class="seg" id="swipe-vfm" aria-label="VFM"></span></div>
+      </figure>
+    </section>
+
+    <section class="wrap wide">
+      <h2>Method</h2>
+      <figure class="fig video" id="method-player" data-sections='[{"start": 0, "label": "Reconstruction-based training (Baseline)"}, {"start": 11.6, "label": "RwR training"}, {"start": 17.0, "label": "Inference"}, {"start": 23.6, "label": "Summary"}]' data-duration="27.6">
+        <video id="method-video" src="static/video/method.mp4?v=20261218b" poster="static/img/method_poster.jpg" autoplay muted loop playsinline preload="metadata" width="1920" height="1080" aria-label="Animation: RwR training, reconstruction-based training, and their shared inference"></video>
+        <div class="player" hidden>
+          <button type="button" class="pp" aria-label="Pause">&#10074;&#10074;</button>
+          <div class="track-wrap">
+            <div class="track" role="slider" aria-label="Seek" tabindex="0"><div class="fill"></div></div>
+            <div class="sections"></div>
+          </div>
+          <span class="time">0:00</span>
+          <a class="dl" href="static/video/method_slides.pptx?v=20261218b" download="RwR_method_slides.pptx">Download slides</a>
+        </div>
+      </figure>
+    </section>
+
+    <section class="wrap wide" id="explore">
+      <h2>Kernel Visualization</h2>
+      <div class="explorer" id="explorer">
+        <div class="ex-scroll">
+          <div class="ex-grid" id="ex-grid">
+            <span class="corner"></span><span class="colhead" id="ex-col0">Raw feature / RGB</span><span class="colhead ours">RwR (Ours)</span><span class="colhead">PixelUp</span><span class="colhead">NAF</span><span class="colhead">AnyUp</span>
+          </div>
+        </div>
+        <div class="ex-bar">
+          <a class="ex-more" href="demo/viewer.html?v=20261218b">More Samples &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap wide" id="results">
+      <h2>Benchmark (Gain against Bilinear)</h2>
+      <div class="exp">
+        <div class="bench-grid" id="bench-grid"></div>
+      </div>
+    </section>
+
+    <section class="wrap wide" id="analysis">
+      <h2>Which aligns better with accuracy? Reconstruction score or Relation alignment score?</h2>
+      <div class="exp">
+        <figure class="exp-fig"><a href="static/img/figures/alignment.png?v=20261218g" target="_blank" rel="noopener"><img src="static/img/figures/alignment.png?v=20261218g" alt="VOC mIoU versus reconstruction MSE and versus relation alignment" width="1380" height="1035" loading="lazy"></a></figure>
+        <p class="takeaway">Relation alignment matters more than reconstruction error.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Viewer images: COD10K (non-commercial use only) and PASCAL VOC 2012; original dataset terms apply. Video clips: Mixkit, under the Mixkit Stock Video Free License.</p>
+  </footer>
+</body>
+</html>
